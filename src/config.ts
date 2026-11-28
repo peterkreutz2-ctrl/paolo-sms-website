@@ -25,6 +25,14 @@ export const CLOUDFLARE_ANALYTICS = {
   token: '42c1c463df814edeafedef3b77b5594a',
 } as const;
 
+/**
+ * Öffentlicher Kurzfragebogen (Microsoft Forms). Wird nur als gewöhnlicher externer Link
+ * angeboten, nie eingebettet. Der Release-Check erlaubt genau diese Adresse. Nicht zu
+ * verwechseln mit der gezielten Befragung ausgewählter Verantwortlicher, die nicht verlinkt wird.
+ */
+export const SURVEY_URL =
+  'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__h-_y7BUNTRMUDgwOUdZRjVFMDhIU1RUQUFWU1FQVC4u';
+
 export const SITE = {
   name: 'PAOLO SMS',
   titleDefault: 'PAOLO SMS – Sicherheitsmanagement für Gleitschirmvereine und Flugschulen',

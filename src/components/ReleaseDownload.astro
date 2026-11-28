@@ -15,7 +15,7 @@ import { url } from '../lib/url';
     </dl>
     <p>{r.description}</p>
     <p class="btn-row"><a class="btn" href={url(r.packageHref)}>Quellpaket herunterladen</a></p>
-    <p class="release__notice" role="note"><strong>{r.notice}</strong></p>
+    <p class="release__notice" role="note"><strong>{r.notice} {r.announcement}</strong></p>
   </div>
 
   <div class="release__tech">

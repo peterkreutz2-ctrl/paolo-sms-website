@@ -386,3 +386,21 @@ dl.roles dd { margin: 0; max-width: var(--measure); }
 /* Kontaktseite: Adresse als Klartext, mit einem Klick markierbar */
 .kontakt__zeile { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
 .kontakt__adr { display: inline-block; padding: .2rem .6rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; -webkit-user-select: all; user-select: all; overflow-wrap: anywhere; }
+
+/* Mitmachen: kompaktere Abschnitte, Handlungsangebot „Erproben“ hervorgehoben */
+.section--compact { padding-block: clamp(1.5rem, 3.5vw, 2.5rem); }
+.wege { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; max-width: var(--wrap); }
+.wege a { display: flex; align-items: center; min-height: 48px; padding: .5rem 1rem; background: var(--paper-2); border: 1px solid var(--line); border-left: 6px solid var(--petrol); border-radius: 8px; color: var(--ink); text-decoration: none; }
+.wege a:hover { background: #e8edf0; border-color: var(--petrol-dark); }
+.panel { background: var(--paper); border: 1px solid var(--line); border-top: 6px solid var(--petrol); border-radius: var(--radius); padding: 1.25rem 1.2rem; }
+.panel h2 { margin-bottom: .5em; }
+.panel > p:last-child, .panel__download > p:last-child { margin-bottom: 0; }
+.panel__notice { background: var(--warn-bg); border-left: 6px solid var(--warn-line); border-radius: 6px; padding: .6rem .9rem; margin: 1.1rem 0 0; max-width: var(--measure); }
+.panel__download { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 1.1rem; }
+.panel__download .btn-row { margin-block: .75rem 1rem; }
+.panel__announce { background: var(--paper-2); border-left: 6px solid var(--yellow); border-radius: 6px; padding: .6rem .9rem; max-width: var(--measure); }
+.card .btn-row { margin-block: .75rem; }
+@media (min-width: 48em) {
+  .wege { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .panel { padding: 1.5rem 1.75rem; }
+}
