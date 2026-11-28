@@ -392,3 +392,5 @@ dl.roles dd { margin: 0; max-width: var(--measure); }
 .hinweis { background: var(--warn-bg); border-left: 6px solid var(--warn-line); border-radius: 6px; padding: .6rem .9rem; margin: 1.1rem 0 1.5rem; max-width: var(--measure); }
 #download .btn-row { margin-block: .75rem 1rem; }
 .card .btn-row { margin-block: .75rem; }
+/* Mitmachen: Textblöcke füllen die Containerbreite (gleiche linke und rechte Kante wie Karten, Kopf und Fuß) */
+.section--voll > .wrap > h2, .section--voll .measure, .section--voll .lead, .section--voll .hinweis { max-width: none; }
