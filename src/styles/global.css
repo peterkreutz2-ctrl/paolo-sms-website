@@ -386,3 +386,11 @@ dl.roles dd { margin: 0; max-width: var(--measure); }
 /* Kontaktseite: Adresse als Klartext, mit einem Klick markierbar */
 .kontakt__zeile { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
 .kontakt__adr { display: inline-block; padding: .2rem .6rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; -webkit-user-select: all; user-select: all; overflow-wrap: anywhere; }
+
+/* Mitmachen: kompaktere Abschnitte, Warnhinweis zur Vorabversion */
+.section--compact { padding-block: clamp(1.5rem, 3.5vw, 2.5rem); }
+.hinweis { background: var(--warn-bg); border-left: 6px solid var(--warn-line); border-radius: 6px; padding: .6rem .9rem; margin: 1.1rem 0 1.5rem; max-width: var(--measure); }
+#download .btn-row { margin-block: .75rem 1rem; }
+.card .btn-row { margin-block: .75rem; }
+/* Mitmachen: Textblöcke füllen die Containerbreite (gleiche linke und rechte Kante wie Karten, Kopf und Fuß) */
+.section--voll > .wrap > h2, .section--voll .measure, .section--voll .lead, .section--voll .hinweis { max-width: none; }
