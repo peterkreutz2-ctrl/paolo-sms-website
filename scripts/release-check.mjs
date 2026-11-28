@@ -50,9 +50,10 @@ const ALLOWED_EMAILS = new Set([SITE.email.toLowerCase()]);
 // Betreiberinstallation), vom Betreiber freigegeben am 25.10.2026; Sicherheitsseite des DHV (Link am DHV-Logo
 // der Startseite), vom Betreiber am 18.11.2026 beauftragt; Cloudflare-Dokumente zur Datenverarbeitung (Verweise in der
 // eigenen Datenschutzerklärung zur Reichweitenmessung).
-const ALLOWED_EXTERNAL_LINKS = new Set(['https://demo.paolo-sms.de/', 'https://www.youtube.com/watch?v=6b8VwUDiiHQ', 'https://www.dhv.de/sicherheit/', 'https://www.cloudflare.com/cloudflare-customer-dpa/', 'https://www.cloudflare.com/gdpr/subprocessors/', MATERIAL_LICENSE.href, SURVEY_URL]);
+const ALLOWED_EXTERNAL_LINKS = new Set(['https://demo.paolo-sms.de/', 'https://www.youtube.com/watch?v=6b8VwUDiiHQ', 'https://www.dhv.de/sicherheit/', 'https://www.cloudflare.com/cloudflare-customer-dpa/', 'https://www.cloudflare.com/gdpr/subprocessors/', MATERIAL_LICENSE.href, SURVEY_URL, 'https://www.microsoft.com/de-de/privacy/privacystatement']);
 // SURVEY_URL (src/config.ts): öffentlicher Kurzfragebogen bei Microsoft Forms, nur als gewöhnlicher Link, nie
-// eingebettet; vom Betreiber am 28.11.2026 beauftragt.
+// eingebettet; vom Betreiber am 28.11.2026 beauftragt. Dazu der Verweis auf die Microsoft-Datenschutzerklärung
+// in der eigenen Datenschutzerklärung.
 const TEXT_EXT = new Set(['.astro', '.ts', '.mjs', '.js', '.json', '.md', '.yml', '.yaml', '.css', '.svg', '.html', '.txt']);
 
 // 1. Gebautes Ergebnis (dist) und Repository-Inhalt (ohne Ignoriertes) durchsuchen
