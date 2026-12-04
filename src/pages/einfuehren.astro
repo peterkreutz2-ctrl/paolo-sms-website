@@ -4,29 +4,32 @@ import { SITE } from '../config';
 import { url } from '../lib/url';
 
 const steps = [
-  { k: 'Organisatorisch', t: 'Prozesse und Rollen festlegen', d: 'Nach der Entscheidung für ein SMS legt die Organisation fest, wie sie mit Sicherheitsthemen umgehen will, und benennt die Verantwortlichen: Accountable Executive, Safety Manager und Administrator. Dazu gehört auch, wer die Installation betreibt.' },
-  { k: 'Technisch', t: 'Technische Voraussetzungen schaffen', d: 'Parallel klärt die Organisation, wie PAOLO betrieben werden soll, und schafft die dafür nötige Umgebung. Was dazu gehört, hängt vom gewählten Betrieb ab (siehe „Technischer Betrieb“).' },
-  { k: 'Technisch', t: 'PAOLO installieren', d: 'PAOLO wird als eigene Installation der Organisation eingerichtet. Zur Installation gehört, den ersten Administrator anzulegen und Datensicherungen einzurichten.' },
-  { k: 'Gemeinsam', t: 'Grundeinstellungen in PAOLO vornehmen', d: 'Wenn Rollen und Installation bereitstehen, richtet die Organisation PAOLO ein: Benutzer anlegen, rechtliche Pflichtangaben machen, Organisationseinstellungen festlegen sowie Dokumente aus den Vorlagen erstellen und einstellen.' },
-  { k: 'Gemeinsam', t: 'Betrieb aufnehmen', d: 'Die Organisation macht den Meldeweg bekannt, legt die Sicherheitsrichtlinie fest und beginnt, die eingehenden Meldungen zu bearbeiten.' },
+  { k: 'Organisatorisch', t: 'Prozesse und Rollen festlegen', d: 'Nach der Entscheidung für ein SMS legt die Organisation fest, wie sie mit Sicherheitsthemen umgehen will, und benennt die Verantwortlichen: Accountable Executive, Safety Manager und Administrator. Auch die Sicherheitsrichtlinie wird festgelegt, bevor der Betrieb beginnt. Zu klären ist außerdem, wer die Installation betreibt.' },
+  { k: 'Technisch', t: 'Technische Voraussetzungen schaffen', d: 'Parallel klärt die Organisation, wie PAOLO betrieben werden soll (siehe „Technischer Betrieb“), und schafft die dafür nötige Umgebung.' },
+  { k: 'Technisch', t: 'PAOLO installieren', d: 'PAOLO wird als eigene Installation der Organisation eingerichtet, einschließlich des ersten Administrators und der Datensicherung.' },
+  { k: 'Gemeinsam', t: 'Grundeinstellungen in PAOLO vornehmen', d: 'Sobald Rollen und Installation bereitstehen, richtet die Organisation PAOLO ein: Benutzer anlegen, rechtliche Pflichtangaben machen, Organisationseinstellungen festlegen sowie Dokumente aus den Vorlagen erstellen und einstellen.' },
+  { k: 'Gemeinsam', t: 'Betrieb aufnehmen', d: 'Die Organisation macht den Meldeweg bekannt und beginnt, die eingehenden Meldungen zu bearbeiten.' },
 ];
 ---
 
 <Base title="Einführung und Betrieb" description="So führen Gleitschirmvereine und Flugschulen PAOLO SMS ein: Ablauf, Rollen, technischer Betrieb und Verantwortung.">
-  <section class="section" aria-labelledby="h-intro">
+  <section class="section section--schmal" aria-labelledby="h-intro">
     <div class="wrap">
       <p class="eyebrow">Für Verein und Flugschule</p>
       <h1 id="h-intro">Einführung und Betrieb</h1>
       <p class="lead">
-        Auch ohne bisherige Erfahrung mit Sicherheitsmanagement kannst du mit PAOLO ein SMS in deinem Verein oder deiner Flugschule einführen. Wichtig sind die aktive Unterstützung durch die Vereins- oder Flugschulleitung, klar festgelegte Verantwortlichkeiten und die Bereitschaft, Sicherheitsmanagement dauerhaft zu betreiben. PAOLO erleichtert die Einführung und den laufenden Betrieb durch strukturierte Prozesse und Dokumentvorlagen.
+        Auch ohne bisherige Erfahrung mit Sicherheitsmanagement kannst du mit PAOLO ein SMS in deinem Verein oder deiner Flugschule einführen. Dabei kannst du auf bereits vorhandenen Aktivitäten zur Verbesserung der Sicherheit aufbauen.
+      </p>
+      <p>
+        Voraussetzung sind die aktive Unterstützung durch die Vereins- oder Flugschulleitung, klar festgelegte Verantwortlichkeiten und die Bereitschaft, Sicherheitsmanagement dauerhaft zu betreiben. PAOLO erleichtert die Einführung und den laufenden Betrieb durch strukturierte Prozesse und Dokumentvorlagen.
       </p>
     </div>
   </section>
 
-  <section class="section section--alt" aria-labelledby="h-weg">
+  <section class="section section--schmal section--alt" aria-labelledby="h-weg">
     <div class="wrap">
       <h2 id="h-weg">Der Weg zur Einführung von PAOLO SMS</h2>
-      <figure class="flow wide">
+      <figure class="flow">
         <div class="flow__scroll" role="region" aria-label="Ablaufgrafik: Der Weg zur Einführung mit PAOLO (seitlich verschiebbar)" tabindex="0">
           <img
             src={url('/bilder/weg-zu-paolo-sms.png')}
@@ -49,11 +52,10 @@ const steps = [
           </li>
         ))}
       </ol>
-      <p>Ein ausführlicher Leitfaden zur Einführung ist in Vorbereitung. Den Stand findest du unter <a href={url('/materialien/')}>Informationen &amp; Materialien</a>.</p>
     </div>
   </section>
 
-  <section class="section" id="rollen" aria-labelledby="h-rollen">
+  <section class="section section--schmal" id="rollen" aria-labelledby="h-rollen">
     <div class="wrap">
       <h2 id="h-rollen">Rollen und Verantwortlichkeiten</h2>
 
@@ -81,7 +83,16 @@ const steps = [
     </div>
   </section>
 
-  <section class="section section--alt" id="betrieb" aria-labelledby="h-betrieb">
+  <section class="section section--schmal section--alt" id="laufender-betrieb" aria-labelledby="h-laufend">
+    <div class="wrap">
+      <h2 id="h-laufend">Laufender SMS-Betrieb</h2>
+      <p>Mit der Einführung beginnt die eigentliche Sicherheitsarbeit. Sicherheitsmeldungen werden bearbeitet, Risiken bewertet und erforderliche Maßnahmen festgelegt und verfolgt.</p>
+      <p>In regelmäßigen Sicherheitsbesprechungen werden Erfahrungen ausgewertet, die Wirksamkeit von Maßnahmen überprüft und gegebenenfalls Verbesserungen beschlossen. Relevante Erkenntnisse werden an die Mitglieder der Organisation weitergegeben.</p>
+      <p>PAOLO unterstützt diese Aufgaben und deren nachvollziehbare Dokumentation.</p>
+    </div>
+  </section>
+
+  <section class="section section--schmal" id="betrieb" aria-labelledby="h-betrieb">
     <div class="wrap">
       <h2 id="h-betrieb">Technischer Betrieb</h2>
       <p class="lead">
@@ -97,12 +108,12 @@ const steps = [
           <p>Die Organisation nutzt Dienste eines Cloud-Anbieters. Ein Teil des Betriebs liegt dann beim Anbieter, der eigene Aufwand kann geringer sein. Dafür besteht eine Abhängigkeit vom Anbieter, und die Organisation muss prüfen, wo und wie ihre Daten verarbeitet werden.</p>
         </li>
       </ul>
-      <p>Welcher Weg passt, hängt von den eigenen Möglichkeiten, dem gewünschten Aufwand und den Anforderungen an die Kontrolle über die Daten ab. Eine Empfehlung gibt diese Seite nicht. Hinweise zur Installation stehen in der technischen Dokumentation, die während der Pilotphase auf Anfrage erhältlich ist (siehe <a href={url('/materialien/')}>Informationen &amp; Materialien</a>).</p>
+      <p>Welcher Weg passt, hängt von den eigenen Möglichkeiten, dem gewünschten Aufwand und den Anforderungen an die Kontrolle über die Daten ab. Eine Empfehlung gibt diese Seite nicht. Hinweise zur Installation enthält das Quellpaket der Vorabversion, die weitere technische Dokumentation ist während der Pilotphase auf Anfrage erhältlich (siehe <a href={url('/materialien/')}>Informationen &amp; Materialien</a>).</p>
       <p>Die betreibende Organisation ist für den ordnungsgemäßen Betrieb ihrer Installation und für den Umgang mit den darin gespeicherten Daten verantwortlich. Dazu gehören zum Beispiel Impressum und Datenschutzangaben, die Verwaltung der Zugänge, Aktualisierungen und Datensicherungen. PAOLO bietet dafür Funktionen, etwa zur Anonymisierung und Löschung von Meldungen. Eine Rechtsberatung ersetzt PAOLO nicht.</p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="h-faq">
+  <section class="section section--schmal section--alt" aria-labelledby="h-faq">
     <div class="wrap">
       <h2 id="h-faq">Häufige Fragen</h2>
       <div class="faq">
@@ -131,9 +142,18 @@ const steps = [
           <p>PAOLO SMS befindet sich in der Pilotphase und ist für kleine, bekannte Gruppen ausgelegt (Stand: {SITE.stand}).</p>
         </details>
       </div>
+
+    </div>
+  </section>
+  <section class="section section--schmal" id="naechste-schritte" aria-labelledby="h-weiter">
+    <div class="wrap">
+      <h2 id="h-weiter">Nächste Schritte</h2>
+      <p>Der Leitfaden „Einführung und Betrieb von PAOLO SMS“ unterstützt dich bei der Vorbereitung und Umsetzung der Einführung. Unter „Informationen &amp; Materialien“ findest du den Leitfaden, das Demosystem und weitere Unterlagen.</p>
+      <p>Wenn du PAOLO in deinem Verein oder deiner Flugschule erproben möchtest, findest du unter „Mitmachen“ weitere Informationen.</p>
       <div class="btn-row">
-        <a class="btn" href={url('/kontakt/')}>Fragen? Schreib uns</a>
-        <a class="btn btn--ghost" href={url('/materialien/')}>Materialien</a>
+        <a class="btn" href={url('/materialien/')}>Informationen &amp; Materialien</a>
+        <a class="btn btn--ghost" href={url('/mitmachen/')}>Mitmachen</a>
+        <a class="btn btn--ghost" href={url('/kontakt/')}>Kontakt</a>
       </div>
     </div>
   </section>

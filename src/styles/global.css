@@ -144,9 +144,9 @@ a:hover { color: var(--petrol-dark); }
 .pb__in b { color: var(--petrol); }
 .pb__time { display: none; }
 
-/* Schritte der Einführung (Einführen), ohne Nummerierung */
-.steps { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 1rem; }
-.step { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+/* Schritte der Einführung (Einführen): einfache Liste, ohne Karten */
+.steps { list-style: none; padding: 0; margin: 0 0 1.25rem; border-top: 1px solid var(--line); }
+.step { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .step h3 { margin: 0 0 .3em; }
 .step p { margin: 0; }
 .step .step__kind { color: var(--petrol); font-weight: 700; font-size: .9rem; margin: 0 0 .2em; }
@@ -155,9 +155,13 @@ a:hover { color: var(--petrol-dark); }
 .flow { margin: 1.25rem 0 1.75rem; }
 .flow__scroll { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem; }
 .flow__scroll img { display: block; width: 100%; min-width: 52rem; height: auto; }
-.flow figcaption { margin-top: .5rem; font-size: .95rem; color: var(--muted); max-width: var(--measure); }
+.flow figcaption { margin-top: .5rem; font-size: .95rem; color: var(--muted); }
 .flow__hint { display: none; }
 @media (max-width: 56em) { .flow__hint { display: inline; } }
+
+/* Einspaltiges Raster (Einführen): alle Inhalte teilen sich eine Breite (--figure-w), linksbündig zur Kopfzeile */
+.section.section--schmal > .wrap > * { max-width: var(--figure-w); }
+.section--schmal .lead, .section--schmal dl.roles dd, .section--schmal details, .section--schmal .flow figcaption { max-width: none; }
 
 /* Karten */
 .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; list-style: none; padding: 0; margin: 1.25rem 0; }
