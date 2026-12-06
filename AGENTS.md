@@ -44,3 +44,10 @@ Anwendung. Wer unsicher ist, welches Repository gemeint ist, fragt nach, bevor e
 - Name und Logo von PAOLO bleiben reserviert; das Logo wird nur als unveränderte
   Original-Vektordatei eigenständig verwendet. Die zugehörige Rechte- und
   Markendokumentation wird außerhalb dieses öffentlichen Repositorys aufbewahrt.
+
+## Gestaltung
+
+Für jede Änderung an Layout, Abständen oder Überschriften gelten die
+[Gestaltungsregeln](README.md#gestaltungsregeln): eine linke Kante, wenige benannte
+Breiten, regelmäßiger Flächenwechsel der Abschnitte, Größen nur im zentralen
+Stylesheet. Vorhandene Klassen in `src/styles/global.css` vor neuen Regeln nutzen.
