@@ -2,6 +2,13 @@
    Farben: Markenwerte laut Corporate Design (Entwurf 1.0). Farbe nur als Fläche,
    nie als Textfarbe (Kontraste siehe README). */
 
+/* Gestaltungsregeln (Kurzfassung, Begründung in README „Gestaltungsregeln“):
+   1. Eine linke Kante: alles beginnt an .wrap, nichts ragt seitlich heraus.
+   2. Wenige Breiten: Lesetext --measure/--text-w, Grafik und Spalte --figure-w, Komponenten volle .wrap.
+   3. Abschnitte: .section mit einheitlichem Abstand, Fläche wechselt zwischen Weiß und .section--alt.
+   4. Überschriftengrößen nur hier definieren; .hero darf kompakter sein als eine Inhaltsseite.
+   5. Ausnahmen nur mit Kommentar an der Regel. */
+
 :root {
   --ink: #343f47;
   --muted: #55616a;
@@ -78,7 +85,7 @@ a:hover { color: var(--petrol-dark); }
 /* Abschnitte */
 .section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .section--alt { background: var(--paper-2); }
-.section--ruled, .section--praxis { border-top: 1px solid var(--line); }
+.section--ruled { border-top: 1px solid var(--line); }
 .section > .wrap > h2 { max-width: var(--measure); }
 .lead { font-size: 1.25rem; max-width: var(--measure); }
 
@@ -175,10 +182,8 @@ a:hover { color: var(--petrol-dark); }
 .tick li { padding-left: 1.6rem; position: relative; margin-bottom: .35rem; }
 .tick li::before { content: ''; position: absolute; left: .15rem; top: .55em; width: .6rem; height: .35rem; border-left: 3px solid var(--green); border-bottom: 3px solid var(--green); transform: rotate(-45deg); }
 
-/* Illustrationen der Anwendung */
+/* Illustrationen der Anwendung: Galerie auf Containerbreite (gleiche Außenkanten wie Überschrift und Karten), breiter als der Lesetext. */
 .shots { display: grid; gap: 1.25rem; margin: 1.25rem 0; align-items: start; }
-/* Desktop zuerst: Grafiken und Screenshots dürfen breiter sein als der Textbereich (bis 90rem), auf kleinen Bildschirmen entspricht die Breite dem Textbereich. */
-.wide { --w-wide: max(100%, min(90rem, 100vw - 3rem)); width: var(--w-wide); margin-left: calc(50% - var(--w-wide) / 2); }
 .shot { margin: 0; }
 .shot__frame { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: .75rem; }
 .shot__frame img { display: block; width: 100%; max-width: var(--w); height: auto; margin-inline: auto; border: 1px solid var(--line); border-radius: 6px; }

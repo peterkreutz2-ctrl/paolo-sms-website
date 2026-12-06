@@ -141,6 +141,34 @@ prüft nach jeder Veröffentlichung die Live-Seite (Job `live-check` im Workflow
 eingebettetes Stylesheet, erreichbare Bilder und Dateien. Lokal:
 `node scripts/live-check.mjs https://paolo-sms.de`.
 
+## Gestaltungsregeln
+
+Verbindlich für neue Seiten und Änderungen. Die Regeln beschreiben, was die Seiten bereits tun; sie
+stehen als Kurzfassung am Anfang von `src/styles/global.css` und werden dort umgesetzt. Referenz ist die
+Seite „Einführen“.
+
+1. **Eine linke Kante.** Logo, Überschriften, Texte, Karten, Grafiken und Galerien beginnen an der linken
+   Kante des Containers (`.wrap`). Kein Element ragt seitlich darüber hinaus (kein Ausbruch mit
+   negativen Rändern oder `100vw`).
+2. **Wenige, benannte Breiten.** Lesetext: `--measure` (Fließtext, Einleitung, Hinweisbox) beziehungsweise
+   `--text-w` (Kopfbereich). Grafik- und Spaltenbreite: `--figure-w`. Mehrspaltige Komponenten (Karten,
+   Kreislauf, Praxisbeispiel, Screenshot-Galerie): volle Containerbreite (`--wrap`). Grafiken und
+   Komponenten dürfen breiter sein als der Lesetext, aber nicht breiter als der Container. Eine neue Breite
+   braucht einen Grund und einen Eintrag hier. Einspaltige Seiten (Einführen) nutzen `.section--schmal`,
+   Seiten mit durchgehend vollen Textblöcken (Mitmachen) `.section--voll`.
+3. **Abschnitte.** Abschnitte teilen sich `.section` mit dem einheitlichen Abstand; die Fläche wechselt
+   regelmäßig zwischen Weiß und `.section--alt`. Zwei Abschnitte mit gleicher Fläche folgen nur
+   aufeinander, wenn eine Trennlinie (`.section--ruled`) sie trennt.
+4. **Überschriften.** Eine H1 je Seite, Abschnitte mit H2, Unterpunkte mit H3. Größen kommen aus dem
+   Stylesheet (`h1`–`h3`, `.lead`, `.eyebrow`), nicht aus Einzelwerten im Seitenquelltext. Der Kopfbereich
+   (`.hero`) ist kompakter als eine gewöhnliche Inhaltsseite und darf deshalb eine eigene H1-Größe haben.
+5. **Ausnahmen** gelten nur mit Begründung als Kommentar im Stylesheet. Bestehend: Säulengrafik und
+   Kopfbereich „Was ist PAOLO?“ auf `--figure-w` (Bildkante des Kopfbereichs liegt auf der Grafikkante),
+   Startseite und „Die Idee“ mit eigenem Kopfbereich, Tabellen mit seitlichem Scrollen.
+
+Prüfung: lokal bei 320, 768, 1024 und 1280 px ansehen, kein horizontaler Überlauf, Außenkanten der
+Abschnitte stimmen überein.
+
 ## Datenschutz und Barrierefreiheit
 
 - Keine Cookies, kein `localStorage`, kein `<iframe>`, keine Ressourcen von
