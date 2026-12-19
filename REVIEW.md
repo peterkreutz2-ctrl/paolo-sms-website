@@ -12,7 +12,7 @@ Inhalt, Verständlichkeit und Darstellung sind willkommen.
    zwischen SMS und Software, der Vergleich Verein/Flugschule und die Seite
    „Einführen"? Sind Funktionen genannt, die es nicht gibt, oder fehlen wichtige?
 3. **Begriffe.** Accountable Executive, Safety Manager, Safety Assistant,
-   Redlichkeitskultur, „Pilotphase".
+   Redlichkeitskultur, „kontrollierte Produktivinstallation".
 4. **Gestaltung und Lesbarkeit** am Smartphone und am Rechner.
 
 ## Rückmeldung

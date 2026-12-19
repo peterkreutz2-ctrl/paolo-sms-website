@@ -14,7 +14,7 @@
 // Adressen oder Rechtefragen im Detail (diese stehen in der lokalen Freigabeliste).
 // Vor dem Livegang leer lassen.
 
-export type Availability = 'download' | 'external' | 'in-app' | 'on-request' | 'pending';
+export type Availability = 'download' | 'external' | 'in-app' | 'in-package' | 'on-request' | 'pending';
 
 export type GroupId = 'kennenlernen' | 'vorstellen' | 'einfuehrung' | 'anwendung' | 'technik';
 
@@ -51,7 +51,7 @@ export const MATERIAL_LICENSE: MaterialLicense = {
   attribution: 'PAOLO-Team – paolo-sms.de',
 };
 
-/** Veröffentlichtes Quellpaket (Vorabversion). Dateien liegen unter public/downloads/. */
+/** Veröffentlichtes Quellpaket. Dateien liegen unter public/downloads/. */
 export interface ReleasePackage {
   title: string;
   version: string;
@@ -59,9 +59,6 @@ export interface ReleasePackage {
   format: string;
   size: string;
   description: string;
-  notice: string;
-  /** Ankündigung der ersten für den Produktivbetrieb freigegebenen Version. */
-  announcement: string;
   packageHref: string;
   checksumHref: string;
   checksumFile: string;
@@ -73,20 +70,18 @@ export interface ReleasePackage {
 
 export const releasePackage: ReleasePackage = {
   title: 'PAOLO SMS – Quellpaket',
-  version: 'R0.2.0-pilot-2',
-  stand: '12.11.2026',
+  version: 'R1.0.0',
+  stand: '19.12.2026',
   format: 'TAR.GZ',
-  size: '3.211.280 Bytes',
+  size: '3.222.266 Bytes',
   description:
-    'Quellcode und Dokumentation, um PAOLO SMS ohne Zugang zum Entwicklungsrepository zu installieren, zu aktualisieren, zu sichern und wiederherzustellen.',
-  notice: 'Die Vorabversion ist nur für Tests gedacht und nicht für den Produktivbetrieb freigegeben. Verwende ausschließlich Testdaten.',
-  announcement: 'Unser Weihnachtsgeschenk: Die erste für den Produktivbetrieb freigegebene Version von PAOLO (Version 1.0) ist für den 24.12.2026 geplant.',
-  packageHref: '/downloads/paolo-sms-R0.2.0-pilot-2.tar.gz',
-  checksumHref: '/downloads/paolo-sms-R0.2.0-pilot-2.SHA256SUMS',
-  packageFile: 'paolo-sms-R0.2.0-pilot-2.tar.gz',
-  checksumFile: 'paolo-sms-R0.2.0-pilot-2.SHA256SUMS',
-  commit: '826e8ec0282e169b7b07246fc01a960cb8220d81',
-  sha256: 'd27a311a2f53745b0090b961a999918b40304b50bad85a3a683bc660805f616b',
+    'Erste stabile Version für kontrollierte Produktivinstallationen. Das Paket enthält Quellcode und Dokumentation für Installation, Aktualisierung, Sicherung und Wiederherstellung auf eigener Infrastruktur.',
+  packageHref: '/downloads/paolo-sms-R1.0.0.tar.gz',
+  checksumHref: '/downloads/paolo-sms-R1.0.0.SHA256SUMS',
+  packageFile: 'paolo-sms-R1.0.0.tar.gz',
+  checksumFile: 'paolo-sms-R1.0.0.SHA256SUMS',
+  commit: 'd2794f4b76abe4bf887820e42354a82df2d85243',
+  sha256: 'afb72504096fcd99f35bf60eb5cef0b64355984ab9d7f352cc2af4277baf4f34',
   license: 'GPL-3.0-or-later',
 };
 
@@ -207,8 +202,7 @@ export const materials: Material[] = [
     title: 'Technische Dokumentation',
     audience: 'Entwicklerinnen, Entwickler, IT-Dienstleister',
     purpose: 'Installation, Datenbankmigrationen, Updates, Backup und Architektur.',
-    availability: 'on-request',
-    format: 'Zugriff während der Pilotphase auf Anfrage',
-    href: '/kontakt/',
+    availability: 'in-package',
+    format: 'Im Quellpaket enthalten',
   },
 ];
