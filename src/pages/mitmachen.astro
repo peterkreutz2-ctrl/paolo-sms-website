@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/url';
 import { SITE, SURVEY_URL } from '../config';
-import { releasePackage } from '../data/materials';
 
 const contributors = [
   {
@@ -23,7 +22,7 @@ const contributors = [
 ];
 ---
 
-<Base title="Mitmachen" description="PAOLO SMS ist ein kostenloses, nichtkommerzielles Gemeinschaftsprojekt. Vereine und Flugschulen können PAOLO bereits jetzt erproben; Rückmeldungen sind willkommen.">
+<Base title="Mitmachen" description="PAOLO SMS ist ein kostenloses, nichtkommerzielles Gemeinschaftsprojekt. Vereine und Flugschulen können PAOLO einführen; Rückmeldungen sind willkommen.">
   <section class="section section--compact section--voll" aria-labelledby="h-mit">
     <div class="wrap">
       <p class="eyebrow">Gemeinschaftsprojekt</p>
@@ -32,13 +31,12 @@ const contributors = [
     </div>
   </section>
 
-  <section class="section section--compact section--voll section--ruled" id="erproben" aria-labelledby="h-erproben">
+  <section class="section section--compact section--voll section--ruled" id="einfuehren" aria-labelledby="h-einfuehren">
     <div class="wrap">
-      <h2 id="h-erproben">PAOLO erproben und einführen</h2>
+      <h2 id="h-einfuehren">PAOLO einführen</h2>
       <p class="measure">Wir suchen Vereine und Flugschulen, die PAOLO kennenlernen und die Einführung eines Sicherheitsmanagementsystems vorbereiten möchten.</p>
-      <p class="measure">Ihr könnt PAOLO bereits jetzt installieren und mit Testdaten erproben. Der spätere Wechsel zur Version 1.0 ist als reguläres Update ohne Verlust der bestehenden Daten vorgesehen.</p>
-      <p class="measure">Den ersten Vereinen und Flugschulen, die PAOLO erproben möchten, bieten wir nach Möglichkeit persönliche Unterstützung bei der Installation und Einführung an. Eure Erfahrungen und Rückmeldungen können in die Weiterentwicklung von PAOLO einfließen.</p>
-      <p class="hinweis" role="note"><strong>{releasePackage.notice}</strong></p>
+      <p class="measure">PAOLO 1.0.0 ist die erste stabile Version für kontrollierte Produktivinstallationen. Ihr könnt sie auf eigener Infrastruktur installieren und für eure Organisation einrichten.</p>
+      <p class="measure">Den ersten Vereinen und Flugschulen, die PAOLO einführen möchten, bieten wir nach Möglichkeit persönliche Unterstützung bei der Installation und Einführung an. Eure Erfahrungen und Rückmeldungen können in die Weiterentwicklung von PAOLO einfließen.</p>
 
       <div id="download">
         <h3>PAOLO herunterladen</h3>
@@ -47,7 +45,6 @@ const contributors = [
         <div class="btn-row">
           <a class="btn" href={url('/materialien/#technik')}>Zum Quellpaket</a>
         </div>
-        <p class="measure"><strong>{releasePackage.announcement}</strong></p>
       </div>
     </div>
   </section>

@@ -5,7 +5,7 @@ import { url } from '../lib/url';
 
 <article class="release" aria-labelledby="h-release">
   <div class="release__main">
-    <p><span class="badge badge--download">Download</span> <span class="badge badge--pending">Vorabversion</span></p>
+    <p><span class="badge badge--download">Stabile Version</span></p>
     <h3 id="h-release">{r.title}</h3>
     <dl class="release__facts">
       <div><dt>Version</dt><dd>{r.version}</dd></div>
@@ -15,7 +15,6 @@ import { url } from '../lib/url';
     </dl>
     <p>{r.description}</p>
     <p class="btn-row"><a class="btn" href={url(r.packageHref)}>Quellpaket herunterladen</a></p>
-    <p class="release__notice" role="note"><strong>{r.notice} {r.announcement}</strong></p>
   </div>
 
   <div class="release__tech">

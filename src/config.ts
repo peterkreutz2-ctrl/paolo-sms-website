@@ -39,7 +39,7 @@ export const SITE = {
   description:
     'PAOLO macht Sicherheitsmanagement einfach: Safety-Management-System für Gleitschirmvereine und Flugschulen. Sicherheit wird zu einem Teil des täglichen Betriebs.',
   email: 'info@paolo-sms.de',
-  stand: 'November 2026',
+  stand: 'Dezember 2026',
 } as const;
 
 /**
