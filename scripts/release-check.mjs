@@ -39,7 +39,8 @@ const addOpen = (where, msg) => open.push({ where, msg });
 // Muster aus Teilen zusammengesetzt, damit diese Datei sich nicht selbst trifft.
 const j = (...p) => p.join('');
 const FORBIDDEN = [
-  [new RegExp(j('github\\.com/peter', 'kreutz2')), 'Verweis auf das private Anwendungsrepository'],
+  // Erlaubt ist nur das öffentliche Website-Repository selbst (Release-Downloads).
+  [new RegExp(j('github\\.com/peter', 'kreutz2', '(?!-ctrl/paolo-sms-website/releases/)')), 'Verweis auf das private Anwendungsrepository'],
   [new RegExp(j('paolo-sms', '\\.vercel')), 'Verweis auf die Referenzinstallation (Demo)'],
   [new RegExp(j('[A-Za-z]:\\\\\\\\?Users', '|/c/Us', 'ers|One', 'Drive|sms-', 'mvp|data_', 'r1'), 'i'), 'lokaler Pfad oder interner Verzeichnisname'],
   [/\bgh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[abp]-[A-Za-z0-9-]{10,}/, 'möglicher Zugangsschlüssel'],
@@ -50,7 +51,7 @@ const ALLOWED_EMAILS = new Set([SITE.email.toLowerCase()]);
 // Betreiberinstallation), vom Betreiber freigegeben am 25.10.2026; Sicherheitsseite des DHV (Link am DHV-Logo
 // der Startseite), vom Betreiber am 18.11.2026 beauftragt; Cloudflare-Dokumente zur Datenverarbeitung (Verweise in der
 // eigenen Datenschutzerklärung zur Reichweitenmessung).
-const ALLOWED_EXTERNAL_LINKS = new Set(['https://demo.paolo-sms.de/', 'https://www.youtube.com/watch?v=6b8VwUDiiHQ', 'https://www.dhv.de/sicherheit/', 'https://www.cloudflare.com/cloudflare-customer-dpa/', 'https://www.cloudflare.com/gdpr/subprocessors/', MATERIAL_LICENSE.href, SURVEY_URL, 'https://www.microsoft.com/de-de/privacy/privacystatement']);
+const ALLOWED_EXTERNAL_LINKS = new Set(['https://demo.paolo-sms.de/', 'https://www.youtube.com/watch?v=6b8VwUDiiHQ', 'https://www.dhv.de/sicherheit/', 'https://www.cloudflare.com/cloudflare-customer-dpa/', 'https://www.cloudflare.com/gdpr/subprocessors/', MATERIAL_LICENSE.href, releasePackage.packageHref, releasePackage.releasePageHref, SURVEY_URL, 'https://www.microsoft.com/de-de/privacy/privacystatement']);
 // SURVEY_URL (src/config.ts): öffentlicher Kurzfragebogen bei Microsoft Forms, nur als gewöhnlicher Link, nie
 // eingebettet; vom Betreiber am 28.11.2026 beauftragt. Dazu der Verweis auf die Microsoft-Datenschutzerklärung
 // in der eigenen Datenschutzerklärung.
@@ -94,7 +95,14 @@ const allowedAssets = new Set([
   'materialien/LIZENZ.txt',
 ]);
 for (const m of materials) if (m.availability === 'download' && m.href?.startsWith('/')) allowedAssets.add(m.href.slice(1));
-for (const h of [releasePackage.packageHref, releasePackage.checksumHref]) allowedAssets.add(h.slice(1));
+allowedAssets.add(releasePackage.checksumHref.slice(1));
+// Früher direkt ausgelieferte Pakete bleiben unter ihrer Adresse erreichbar.
+for (const f of ['paolo-sms-R1.0.0.tar.gz', 'paolo-sms-R1.0.0.SHA256SUMS']) allowedAssets.add(`downloads/${f}`);
+if (!/^[0-9a-f]{64}$/.test(releasePackage.sha256) || !/^[0-9a-f]{40}$/.test(releasePackage.commit))
+  addMust('materials: releasePackage', 'SHA-256 oder Commit des Pakets fehlt');
+// Der Paketlink muss auf das Release-Asset genau dieser Version zeigen.
+if (releasePackage.packageHref !== `${releasePackage.releasePageHref.replace('/releases/tag/', '/releases/download/')}/${releasePackage.packageFile}`)
+  addMust('materials: releasePackage', 'Paketlink passt nicht zu Version und Dateiname');
 const staticFiles = dist.filter((f) => !f.endsWith('.html') && !relative(DIST, f).replaceAll('\\', '/').startsWith('_astro/'));
 for (const f of staticFiles) {
   const r = relative(DIST, f).replaceAll('\\', '/');
