@@ -14,8 +14,10 @@
     "preview": "astro preview",
     "check": "node scripts/check-site.mjs",
     "release:check": "node scripts/release-check.mjs",
-    "test": "astro build && node scripts/check-site.mjs",
+    "test:merge": "node --test tests/merge-pr.test.mjs",
+    "test": "npm run test:merge && astro build && node scripts/check-site.mjs",
     "verify": "npm test && npm run release:check",
+    "pr:merge": "node scripts/merge-pr.mjs",
     "astro": "astro"
   },
   "dependencies": {

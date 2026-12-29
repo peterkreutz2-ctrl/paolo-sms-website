@@ -100,6 +100,28 @@ E2E-Tests mit Better Auth oder Clerk gehören ausschließlich zur Anwendung.
   außerhalb dieses öffentlichen Repositorys aufbewahrt.
 - In der GitHub-Action zusätzlich `npm audit --omit=dev --audit-level=high`.
 
+## Pull Requests sicher zusammenführen
+
+Nach inhaltlicher Freigabe und mit angemeldeter GitHub CLI:
+
+```bash
+npm run pr:merge -- 54
+```
+
+Die Nummer ist die des freigegebenen Pull Requests. Der Befehl wartet bis zu
+15 Minuten auf die CI und stoppt bei jedem CLI-/API-Fehler. Er verlangt einen
+erfolgreichen `build` im PR-Lauf des Workflows „Website auf GitHub Pages“;
+ausschließlich die dort vorgesehenen Veröffentlichungsjobs `deploy` und
+`live-check` dürfen übersprungen sein. Fehlende Checks gelten nicht als Erfolg.
+Ein neuer Commit während der Prüfung stoppt den Ablauf; GitHub prüft den
+erwarteten Head-Commit zusätzlich atomar beim Merge. Nach einem Abbruch bleibt
+der PR offen und kann nach Behebung erneut geprüft werden.
+
+Dieser Befehl ist für Agenten verbindlich (siehe `AGENTS.md`). Er ersetzt keine
+serverseitige Branch Protection und keine inhaltliche Freigabe. Die
+Regressionstests laufen mit `npm run test:merge` und als Teil von `npm test`
+auch in der CI.
+
 ## Kontakt
 
 Die Schaltfläche „Kontakt“ der Hauptnavigation führt auf die Seite `/kontakt/`

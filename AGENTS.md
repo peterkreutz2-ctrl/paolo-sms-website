@@ -30,6 +30,14 @@ Anwendung. Wer unsicher ist, welches Repository gemeint ist, fragt nach, bevor e
   hier nichts, was getestet werden könnte.
 - Änderungen laufen über einen Feature-Branch; ein Merge auf `main` löst das
   Deployment auf GitHub Pages aus und erfolgt erst nach Freigabe des Betreibers.
+- CLI-Merges freigegebener Pull Requests ausschließlich mit `npm run pr:merge -- <PR-Nummer>`
+  zusammenführen. Der Befehl wartet auf die CI und verlangt den erfolgreichen
+  PR-Job `build` des Website-Workflows sowie den unveränderten geprüften Commit.
+  Fehlende, fehlgeschlagene oder unvollständige Prüfungen stoppen den Merge.
+  Kein direktes `gh pr merge`, kein `--admin` und kein ungeprüftes Auto-Merge.
+  Bei einem GitHub-Connector gelten dieselben Bedingungen: alle CI-Ergebnisse
+  auswerten, den erfolgreichen Website-PR-Build verlangen und den Merge mit
+  dem erwarteten Head-SHA absichern. Eine fehlgeschlagene Abfrage stoppt den Ablauf.
 - Ausnahme: Aufgrund des Astro-Konzepts dürfen Rechtschreibänderungen und
   inhaltliche Korrekturen, die keine Produktivfreigabe nach `npm run verify`
   benötigen, direkt auf `main` gemacht werden.
