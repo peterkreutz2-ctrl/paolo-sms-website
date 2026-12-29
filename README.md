@@ -214,6 +214,7 @@ Abschnitte stimmen überein.
 Der separate Microsoft-Forms-Fragebogen umfasst vier freiwillige Fragen:
 Kontakt-E-Mail-Adresse, Organisationsname, Organisationsart und beabsichtigte
 Verwendung. Der Download bleibt unabhängig von der Teilnahme zugänglich.
+Verlinkt ist er im Downloadblock (`DOWNLOAD_SURVEY_URL` in `src/config.ts`).
 
 Antworten bleiben im Forms-Konto des Verantwortlichen. Keine Zusammenarbeits-
 oder Ergebnislinks veröffentlichen oder als Zugriff für das Projektteam verwenden.

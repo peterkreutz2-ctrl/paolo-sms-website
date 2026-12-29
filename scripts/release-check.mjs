@@ -19,7 +19,7 @@ if (!existsSync(DIST)) {
   process.exit(2);
 }
 
-const { PROVIDER, SITE, SITE_URL, INDEXABLE, CLOUDFLARE_ANALYTICS, SURVEY_URL } = await import('../src/config.ts');
+const { PROVIDER, SITE, SITE_URL, INDEXABLE, CLOUDFLARE_ANALYTICS, SURVEY_URL, DOWNLOAD_SURVEY_URL } = await import('../src/config.ts');
 const { materials, releasePackage, MATERIAL_LICENSE } = await import('../src/data/materials.ts');
 
 const walk = (d, skip = new Set()) =>
@@ -51,10 +51,12 @@ const ALLOWED_EMAILS = new Set([SITE.email.toLowerCase()]);
 // Betreiberinstallation), vom Betreiber freigegeben am 25.10.2026; Sicherheitsseite des DHV (Link am DHV-Logo
 // der Startseite), vom Betreiber am 18.11.2026 beauftragt; Cloudflare-Dokumente zur Datenverarbeitung (Verweise in der
 // eigenen Datenschutzerklärung zur Reichweitenmessung).
-const ALLOWED_EXTERNAL_LINKS = new Set(['https://demo.paolo-sms.de/', 'https://www.youtube.com/watch?v=6b8VwUDiiHQ', 'https://www.dhv.de/sicherheit/', 'https://www.cloudflare.com/cloudflare-customer-dpa/', 'https://www.cloudflare.com/gdpr/subprocessors/', MATERIAL_LICENSE.href, releasePackage.packageHref, releasePackage.releasePageHref, SURVEY_URL, 'https://www.microsoft.com/de-de/privacy/privacystatement']);
+const ALLOWED_EXTERNAL_LINKS = new Set(['https://demo.paolo-sms.de/', 'https://www.youtube.com/watch?v=6b8VwUDiiHQ', 'https://www.dhv.de/sicherheit/', 'https://www.cloudflare.com/cloudflare-customer-dpa/', 'https://www.cloudflare.com/gdpr/subprocessors/', MATERIAL_LICENSE.href, releasePackage.packageHref, releasePackage.releasePageHref, SURVEY_URL, DOWNLOAD_SURVEY_URL, 'https://www.microsoft.com/de-de/privacy/privacystatement']);
 // SURVEY_URL (src/config.ts): öffentlicher Kurzfragebogen bei Microsoft Forms, nur als gewöhnlicher Link, nie
 // eingebettet; vom Betreiber am 28.11.2026 beauftragt. Dazu der Verweis auf die Microsoft-Datenschutzerklärung
 // in der eigenen Datenschutzerklärung.
+// DOWNLOAD_SURVEY_URL: freiwillige Angaben zum Download (Microsoft Forms), nur als Link neben dem Download;
+// vom Betreiber am 29.12.2026 beauftragt.
 const TEXT_EXT = new Set(['.astro', '.ts', '.mjs', '.js', '.json', '.md', '.yml', '.yaml', '.css', '.svg', '.html', '.txt']);
 
 // 1. Gebautes Ergebnis (dist) und Repository-Inhalt (ohne Ignoriertes) durchsuchen
