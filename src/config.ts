@@ -71,3 +71,7 @@ export const FOOTER_NAV: NavItem[] = [
   { label: 'Datenschutz', href: '/datenschutz/' },
   { label: 'Kontakt', href: '/kontakt/' },
 ];
+
+/** Freiwillige Angaben zum Download (Microsoft Forms). Nur verlinkt; der Download hängt nicht davon ab. */
+export const DOWNLOAD_SURVEY_URL =
+  'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__h-_y7BUNFM4V0lUTVhHSkZCRDIyMU9VMkZESlpLQi4u';
