@@ -78,9 +78,9 @@ export interface ReleasePackage {
 export const releasePackage: ReleasePackage = {
   title: 'PAOLO SMS – Quellpaket',
   version: 'R1.0.1',
-  stand: 'OFFEN',
+  stand: '29.12.2026',
   format: 'TAR.GZ',
-  size: 'OFFEN',
+  size: '3.224.894 Bytes',
   description:
     'Fehlerbehebungs- und Sicherheitsrelease für kontrollierte Produktivinstallationen. Das Paket enthält Quellcode und Dokumentation für Installation, Aktualisierung, Sicherung und Wiederherstellung auf eigener Infrastruktur.',
   packageHref: 'https://github.com/peterkreutz2-ctrl/paolo-sms-website/releases/download/R1.0.1/paolo-sms-R1.0.1.tar.gz',
@@ -88,8 +88,8 @@ export const releasePackage: ReleasePackage = {
   checksumHref: '/downloads/paolo-sms-R1.0.1.SHA256SUMS',
   packageFile: 'paolo-sms-R1.0.1.tar.gz',
   checksumFile: 'paolo-sms-R1.0.1.SHA256SUMS',
-  commit: 'OFFEN',
-  sha256: 'OFFEN',
+  commit: '237823d3a573fb8c0f73f73a8848a06c79978842',
+  sha256: 'f032efe0b1a204e89f46b22dca42150650535424803034d36aa56bd982e5db1a',
   license: 'GPL-3.0-or-later',
 };
 
