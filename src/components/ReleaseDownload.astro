@@ -14,7 +14,8 @@ import { url } from '../lib/url';
       <div><dt>Größe</dt><dd>{r.size}</dd></div>
     </dl>
     <p>{r.description}</p>
-    <p class="btn-row"><a class="btn" href={url(r.packageHref)}>Quellpaket herunterladen</a></p>
+    <p class="btn-row"><a class="btn" href={r.packageHref}>Quellpaket herunterladen</a></p>
+    <p class="small muted">Ohne Anmeldung und ohne GitHub-Konto. Die Datei liegt bei GitHub; Hinweise dazu stehen in der <a href={url('/datenschutz/')}>Datenschutzerklärung</a>. <a href={r.releasePageHref}>Downloadseite mit allen Dateien dieser Version</a>.</p>
   </div>
 
   <div class="release__tech">

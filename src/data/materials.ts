@@ -51,7 +51,12 @@ export const MATERIAL_LICENSE: MaterialLicense = {
   attribution: 'PAOLO-Team – paolo-sms.de',
 };
 
-/** Veröffentlichtes Quellpaket. Dateien liegen unter public/downloads/. */
+/**
+ * Veröffentlichtes Quellpaket. Das Archiv ist ein Anhang des GitHub-Release
+ * dieses öffentlichen Website-Repositorys: Der Download braucht kein Konto, und
+ * GitHub zählt die Abrufe je Datei. Die Prüfsummendatei liegt unabhängig davon
+ * unter public/downloads/. Ältere Pakete bleiben dort unter ihrer Adresse.
+ */
 export interface ReleasePackage {
   title: string;
   version: string;
@@ -59,7 +64,9 @@ export interface ReleasePackage {
   format: string;
   size: string;
   description: string;
+  /** Absolute Adresse des Release-Anhangs. */
   packageHref: string;
+  releasePageHref: string;
   checksumHref: string;
   checksumFile: string;
   packageFile: string;
@@ -70,18 +77,19 @@ export interface ReleasePackage {
 
 export const releasePackage: ReleasePackage = {
   title: 'PAOLO SMS – Quellpaket',
-  version: 'R1.0.0',
-  stand: '19.12.2026',
+  version: 'R1.0.1',
+  stand: '29.12.2026',
   format: 'TAR.GZ',
-  size: '3.222.266 Bytes',
+  size: '3.224.894 Bytes',
   description:
-    'Erste stabile Version für kontrollierte Produktivinstallationen. Das Paket enthält Quellcode und Dokumentation für Installation, Aktualisierung, Sicherung und Wiederherstellung auf eigener Infrastruktur.',
-  packageHref: '/downloads/paolo-sms-R1.0.0.tar.gz',
-  checksumHref: '/downloads/paolo-sms-R1.0.0.SHA256SUMS',
-  packageFile: 'paolo-sms-R1.0.0.tar.gz',
-  checksumFile: 'paolo-sms-R1.0.0.SHA256SUMS',
-  commit: 'd2794f4b76abe4bf887820e42354a82df2d85243',
-  sha256: 'afb72504096fcd99f35bf60eb5cef0b64355984ab9d7f352cc2af4277baf4f34',
+    'Fehlerbehebungs- und Sicherheitsrelease für kontrollierte Produktivinstallationen. Das Paket enthält Quellcode und Dokumentation für Installation, Aktualisierung, Sicherung und Wiederherstellung auf eigener Infrastruktur.',
+  packageHref: 'https://github.com/peterkreutz2-ctrl/paolo-sms-website/releases/download/R1.0.1/paolo-sms-R1.0.1.tar.gz',
+  releasePageHref: 'https://github.com/peterkreutz2-ctrl/paolo-sms-website/releases/tag/R1.0.1',
+  checksumHref: '/downloads/paolo-sms-R1.0.1.SHA256SUMS',
+  packageFile: 'paolo-sms-R1.0.1.tar.gz',
+  checksumFile: 'paolo-sms-R1.0.1.SHA256SUMS',
+  commit: '237823d3a573fb8c0f73f73a8848a06c79978842',
+  sha256: 'f032efe0b1a204e89f46b22dca42150650535424803034d36aa56bd982e5db1a',
   license: 'GPL-3.0-or-later',
 };
 
