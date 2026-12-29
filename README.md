@@ -209,6 +209,33 @@ Abschnitte stimmen überein.
 
 ## Deployment (GitHub Pages)
 
+### Freiwilliger Download-Fragebogen
+
+Der separate Microsoft-Forms-Fragebogen umfasst vier freiwillige Fragen:
+Kontakt-E-Mail-Adresse, Organisationsname, Organisationsart und beabsichtigte
+Verwendung. Der Download bleibt unabhängig von der Teilnahme zugänglich.
+
+Antworten bleiben im Forms-Konto des Verantwortlichen. Keine Zusammenarbeits-
+oder Ergebnislinks veröffentlichen oder als Zugriff für das Projektteam verwenden.
+Falls Antworten für die gemeinsame Bearbeitung exportiert werden, ausschließlich
+Peter Kreutz, Rainer Poppl und Thomas Behrens Zugriff geben.
+
+Eingangsbenachrichtigungen gehen an das Formular-Konto. Die folgenden Schritte
+sind organisatorisch auszuführen; Forms erledigt sie nicht automatisch:
+
+- Eine angegebene E-Mail-Adresse vor Informationen oder Warnungen durch eine
+  persönliche Bestätigungsanfrage verifizieren. Nur nach positiver Antwort in
+  eine Kontaktliste aufnehmen; die Bestätigung mit ihrem Zeitpunkt aufbewahren.
+- Angaben bei Widerruf und spätestens 48 Monate nach Eingang löschen, ebenso
+  Exporte, Kontaktlisten und zugehörige Antwortkopien. Die Eingänge mindestens
+  monatlich auf fällige Löschungen prüfen.
+- Keine Sicherheitsmeldungen oder Daten anderer Personen in diesem Fragebogen
+  sammeln. Bei Tests ausschließlich eindeutig synthetische Angaben verwenden.
+
+Die Datenschutzhinweise stehen unter `/datenschutz/#download-fragebogen`.
+
+### Veröffentlichung
+
 `.github/workflows/deploy.yml` baut bei jedem Pull Request gegen `main` und führt
 dieselben Prüfungen aus, ohne zu veröffentlichen. Bei jedem Push auf `main` baut es, führt Audit,
 `npm test` und `npm run release:check` aus und veröffentlicht `dist/` über die
